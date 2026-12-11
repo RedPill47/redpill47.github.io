@@ -453,7 +453,7 @@ const PROJECTS = [
     bullets: [
       "Curriculum-agnostic AI tutor that guides learners through questioning instead of giving answers — countering the \"cognitive debt\" problem in AI-assisted education.",
       "FastAPI + Next.js, hybrid multi-agent system (CrewAI) separating real-time tutoring from background analysis (2–4s latency); RAG over educator materials; teacher analytics dashboard.",
-      "Co-authored the Education Innovation Fund grant with Prof. Leon van der Torre (PI) and Dr. Salima Lamsiyah; featured in a <a href='https://www.uni.lu/fstm-en/news/when-the-question-is-the-answer-why-the-best-ai-chatbots-shouldnt-give-you-solutions/' target='_blank' rel='noopener'>university article</a>.",
+      "Co-authored the Education Innovation Fund grant with Prof. Leon van der Torre (PI) and Dr. Salima Lamsiyah; featured in a <a href='https://www.uni.lu/fstm-en/news/when-the-question-is-the-answer-why-the-best-ai-chatbots-shouldnt-give-you-solutions/' target='_blank' rel='noopener'>university article</a> and at the heart of the <a href='https://www.uni.lu/fstm-en/news/fstm-honours-its-graduates-at-graduation-ceremonies-2026/' target='_blank' rel='noopener'>2026 BiCS graduation speech</a>.",
     ],
   },
   {
@@ -632,7 +632,7 @@ const TOPICS = {
     chip: "Who is Hedi?",
     keywords: ["who", "about", "hedi", "yourself", "intro", "bio"],
     answer: () => `
-      <p>Hedi Tebourbi is a <strong>computer science researcher at the University of Luxembourg</strong> (FSTM, Department of Computer Science). He just graduated with a Bachelor in Computer Science (BiCS, 2023–2026) and is pursuing a <strong>Master in Information and Computer Sciences</strong> at the same university, alongside his work as a research assistant. Research is what he enjoys most, and the plan is to continue on to a <strong>PhD</strong>.</p>
+      <p>Hedi Tebourbi is a <strong>computer science researcher at the University of Luxembourg</strong> (FSTM, Department of Computer Science). He just graduated with a Bachelor in Computer Science (BiCS, 2023–2026), where he gave the graduates' speech at the ceremony, and is pursuing a <strong>Master in Information and Computer Sciences</strong> at the same university, alongside his work as a research assistant. Research is what he enjoys most, and the plan is to continue on to a <strong>PhD</strong>.</p>
       <p>His work sits at the intersection of a few themes:</p>
       <ul>
         <li><strong>LLMs for low-resource languages</strong> — especially Luxembourgish: annotation, evaluation, and RAG.</li>
@@ -697,10 +697,11 @@ const TOPICS = {
   education: {
     recent: "Education history",
     chip: "Education",
-    keywords: ["education", "degree", "study", "studies", "bachelor", "master", "university", "erasmus", "school", "phd", "doctorate", "doctoral", "future", "plans", "goal", "goals"],
+    keywords: ["education", "degree", "study", "studies", "bachelor", "master", "university", "erasmus", "school", "phd", "doctorate", "doctoral", "future", "plans", "goal", "goals", "graduation", "ceremony", "commencement", "speech"],
     answer: () => `
       <h3>Education</h3>
       <p>Hedi just graduated — <strong>BiCS class of 2026</strong> — and he didn't go far: he stayed at the University of Luxembourg and is now doing a <strong>Master in Information and Computer Sciences</strong> (since autumn 2026).</p>
+      <p><strong>The graduation speech.</strong> At the FSTM ceremony in December 2026, Hedi and his classmate Anthony Stassart gave the speech for the Bachelor graduates. It traced how their relationship with AI changed over three years: from finding out that ChatGPT could be just as confused as they were on their first maths and programming assignments, to building ATLAS, a tutor that guides students to the answer instead of handing it over. They closed with: <em>“For us, as for you, a new conversation is starting now. And this time, no one will write it for us.”</em> The university ${A("https://www.uni.lu/fstm-en/news/fstm-honours-its-graduates-at-graduation-ceremonies-2026/", "wrote about it")}.</p>
       ${EDUCATION.map(card).join("")}
       <p><strong>Next: a PhD.</strong> Hedi is genuinely into research, and he'd like to pursue a PhD after his master's, building on the themes of his work so far: LLMs for low-resource languages, RAG and LLM evaluation, multi-agent systems, and AI in education.</p>
       <p class="muted small">The Erasmus semester in Poland is where the international streak started; the publishing and peer-reviewing followed soon after. He's now co-authored eight papers — ask me about them.</p>`,
@@ -774,7 +775,7 @@ const FOLLOWUPS = {
   projects:     [["Deep dive: ATLAS", "p:atlas"], ["Deep dive: LuxDiag Workbench", "p:workbench"], ["The papers behind these", "publications"]],
   publications: [["The prosody study", "p:prosody"], ["Encoders vs. LLMs", "p:encoders"], ["Academic service", "service"]],
   skills:       [["Where the infra skills come from", "p:homelab"], ["Featured projects", "projects"]],
-  education:    [["The publications", "publications"], ["Experience", "experience"]],
+  education:    [["Deep dive: ATLAS", "p:atlas"], ["The publications", "publications"], ["Experience", "experience"]],
   service:      [["The publications", "publications"], ["Contact", "contact"]],
   activities:   [["Back to the research", "about"], ["Contact", "contact"]],
   contact:      [["Is he available?", "availability"], ["Download the CV", "cv"]],
@@ -789,7 +790,7 @@ const PROJECT_DEEP = {
     keywords: ["atlas", "socratic", "tutor", "tutoring"],
     extra: `
       <p>What makes it interesting beyond the demo: the 2–4 second latency budget forced a real architectural decision — a fast conversational loop handles the Socratic dialogue while a slower background layer does learner modeling and misconception detection. That split is why it feels like a tutor rather than a chatbot with a syllabus.</p>
-      <p>It's also the project with the most institutional traction: an EIF grant co-authored with Prof. Leon van der Torre and Dr. Salima Lamsiyah, a presentation at the I²TL Teaching Day, and early interest in a cross-disciplinary pilot in medicine.</p>`,
+      <p>It's also the project with the most institutional traction: an EIF grant co-authored with Prof. Leon van der Torre and Dr. Salima Lamsiyah, a presentation at the I²TL Teaching Day, early interest in a cross-disciplinary pilot in medicine, and a starring role in the 2026 Bachelor graduation speech he gave with Anthony Stassart.</p>`,
   },
   workbench: {
     keywords: ["workbench", "luxdiag workbench", "diagnostic interface"],
@@ -810,7 +811,7 @@ const PROJECT_DEEP = {
       <p>The more interesting part is the three-regime split — encoders win surface morpho-orthographic categories, LLMs keep world-knowledge ones — plus a properly established negative result: ensemble pseudo-labelling doesn't close the gap, because it's a knowledge limitation, not a data-quantity one.</p>`,
   },
   prosody: {
-    keywords: ["prosody", "voice", "tts", "voxflux", "speech"],
+    keywords: ["prosody", "voice", "tts", "voxflux", "speech synthesis", "synthetic speech", "speech study"],
     extra: `
       <p>This one is end-to-end human-subject research: Hedi didn't just analyze data — he built the study platform (a phone-call simulator with randomized stimuli and a live researcher dashboard over WebSockets), recruited and scheduled participants, ran the sessions, and conducted the qualitative interviews.</p>
       <p>The result became a published ACM CUI '26 paper on how prosodic manipulation shapes perceived authority in synthetic voices across two TTS platforms.</p>`,
